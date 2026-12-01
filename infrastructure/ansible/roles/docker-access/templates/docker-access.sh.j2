@@ -1,0 +1,19 @@
+#!/bin/sh
+set -eu
+iptables -S DOCKER-USER >/dev/null
+# Replace only our own chain. Original destinations distinguish host-published
+# ports from legitimate container-to-container gateway and metrics traffic.
+iptables-restore --wait 5 --noflush <<'RULES'
+*filter
+:RHEIN-MGMT - [0:0]
+-F RHEIN-MGMT
+{% for port in [4000, 9090, 3000] %}
+-A RHEIN-MGMT -p tcp -m conntrack --ctdir ORIGINAL --ctorigdst {{ wireguard_ip }} --ctorigdstport {{ port }} ! -i wg0 -j DROP
+-A RHEIN-MGMT -i wg0 ! -s {{ management_wireguard_ip }} -p tcp -m conntrack --ctdir ORIGINAL --ctorigdst {{ wireguard_ip }} --ctorigdstport {{ port }} -j DROP
+{% endfor %}
+-A RHEIN-MGMT -j RETURN
+COMMIT
+RULES
+if ! iptables -C DOCKER-USER -j RHEIN-MGMT 2>/dev/null; then
+  iptables -I DOCKER-USER 1 -j RHEIN-MGMT
+fi

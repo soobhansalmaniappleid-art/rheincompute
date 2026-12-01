@@ -1,0 +1,94 @@
+---
+- name: Require Ubuntu 24.04 on x86_64
+  ansible.builtin.assert:
+    that:
+      - ansible_distribution == 'Ubuntu'
+      - ansible_distribution_version == '24.04'
+      - ansible_architecture == 'x86_64'
+- name: Require a private environment file on the operator machine
+  ansible.builtin.assert:
+    that:
+      - gpu_node_env_file is defined
+      - gpu_node_env_file | length > 0
+      - wireguard_ip is defined
+  when: copy_secret_env | bool
+- name: Read the WireGuard interface address
+  ansible.builtin.command: ip -4 -o addr show dev wg0
+  register: wireguard_interface
+  changed_when: false
+- name: Require the configured address on WireGuard
+  ansible.builtin.assert:
+    that:
+      - wireguard_ip in wireguard_interface.stdout
+- name: Verify Docker and NVIDIA runtime before deployment
+  ansible.builtin.command: docker info
+  changed_when: false
+- name: Verify NVIDIA GPU on host
+  ansible.builtin.command: nvidia-smi
+  changed_when: false
+- name: Create persistent directories
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    mode: '0750'
+  loop:
+    - "{{ stack_root }}"
+    - /srv/models/huggingface
+    - /srv/cache/vllm
+    - /srv/data/litellm-postgres
+    - /srv/data/caddy
+    - /srv/data/caddy-config
+- name: Create Prometheus storage for the container user
+  ansible.builtin.file:
+    path: /srv/data/prometheus
+    state: directory
+    owner: '65534'
+    group: '65534'
+    mode: '0750'
+- name: Create Grafana storage for the container user
+  ansible.builtin.file:
+    path: /srv/data/grafana
+    state: directory
+    owner: '472'
+    group: '472'
+    mode: '0750'
+- name: Copy stack configuration
+  ansible.builtin.copy:
+    src: "{{ source_root }}/{{ item }}"
+    dest: "{{ stack_root }}/{{ item }}"
+    mode: '0640'
+  loop:
+    - compose.yml
+    - Caddyfile
+    - litellm.yaml
+    - prometheus.yml
+- name: Copy Grafana dashboard provisioning
+  ansible.builtin.copy:
+    src: "{{ source_root }}/grafana/"
+    dest: "{{ stack_root }}/grafana/"
+    mode: preserve
+- name: Copy customer secrets
+  ansible.builtin.copy:
+    src: "{{ gpu_node_env_file }}"
+    dest: "{{ stack_root }}/.env"
+    mode: '0600'
+  no_log: true
+  when: copy_secret_env | bool
+- name: Limit per-deployment overrides to reviewed model parameters
+  ansible.builtin.assert:
+    that:
+      - deployment_env_overrides.keys() | list | difference(['MAX_MODEL_LEN', 'TENSOR_PARALLEL_SIZE', 'GPU_MEMORY_UTILIZATION', 'GPU_DEVICE_COUNT', 'MODEL_REVISION']) | length == 0
+- name: Apply per-deployment model parameters
+  ansible.builtin.lineinfile:
+    path: "{{ stack_root }}/.env"
+    regexp: "^{{ item.key }}="
+    line: "{{ item.key }}={{ item.value }}"
+    mode: '0600'
+  loop: "{{ deployment_env_overrides | dict2items }}"
+  no_log: true
+- name: Validate the effective Compose configuration without printing secrets
+  ansible.builtin.command:
+    argv: [docker, compose, --env-file, .env, config, --quiet]
+    chdir: "{{ stack_root }}"
+  changed_when: false
+  no_log: true

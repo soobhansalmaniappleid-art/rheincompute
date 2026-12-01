@@ -1,0 +1,15 @@
+.env
+**/.env
+**/*.env
+.git
+**/node_modules
+**/.next
+**/__pycache__
+**/.venv
+**/*.host.json
+**/*.wg.conf
+**/wg0.conf
+**/id_ed25519*
+**/known_hosts
+
+**/*.agent.json

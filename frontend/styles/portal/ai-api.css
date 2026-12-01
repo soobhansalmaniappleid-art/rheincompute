@@ -1,0 +1,43 @@
+/* Hosted AI API: code sample and the printable data-processing overview. */
+.code-sample {
+  margin: 12px 0;
+  padding: 12px 14px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre;
+}
+
+.processing-document h3 {
+  margin-top: 20px;
+}
+
+.processing-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.processing-table th,
+.processing-table td {
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+@media print {
+  /* Print only the overview, not the portal around it. */
+  .portal-main > *:not(.processing-document):has(~ .processing-document),
+  .portal-main > .processing-document ~ * {
+    display: none !important;
+  }
+
+  .processing-document {
+    border: 0;
+    padding: 0;
+  }
+}

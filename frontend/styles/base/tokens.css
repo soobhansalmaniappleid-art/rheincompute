@@ -1,0 +1,40 @@
+/* Design tokens shared by the site and portals. */
+
+:root {
+  /* Typefaces are self-hosted through Fontsource; see app/layout.tsx. */
+  --font-sans: "Space Grotesk Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Light surfaces */
+  --ink: #211629;
+  --muted: #655b6d;
+  --paper: #f0eef3;
+  --surface: #f8f7fa;
+  --surface-2: #e9e5ee;
+  --surface-3: #e2dde8;
+  --line: #d6cedf;
+
+  /* Brand */
+  --violet: #702cf6;
+  --violet-dark: #5b1fd6;
+  --violet-light: #9a68fa;
+  --violet-deep: #4a1fa8;
+  --lilac: #a081de;
+  --lime: #d7fa4a;
+  --on-lime: #211629;
+  --accent-soft: color-mix(in oklab, var(--violet) 12%, transparent);
+  --focus-ring: color-mix(in oklab, var(--violet) 18%, transparent);
+
+  /* Dark sections */
+  --night: #141019;
+  --night-surface: #1b1622;
+  --night-line: #3a3047;
+  --night-muted: #9d93a8;
+  --night-text: #f0eef3;
+
+  /* Status */
+  --danger: #9c2e28;
+  --danger-soft: #fff0ef;
+
+  --site-width: min(1504px, calc(100% - 96px));
+}

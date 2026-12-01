@@ -1,0 +1,48 @@
+{
+  "name": "rheincompute-frontend",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "vitest run",
+    "format": "prettier --write app components lib styles tests",
+    "format:check": "prettier --check app components lib styles tests",
+    "i18n:check": "node scripts/check-portal-i18n.cjs",
+    "test:e2e": "cd .. && python3 scripts/check-e2e.py"
+  },
+  "dependencies": {
+    "@fontsource-variable/space-grotesk": "5.2.10",
+    "@fontsource/ibm-plex-mono": "5.2.7",
+    "@hookform/resolvers": "7.0.1",
+    "@radix-ui/react-alert-dialog": "1.2.1",
+    "@radix-ui/react-slot": "1.5.0",
+    "@tailwindcss/postcss": "4.1.14",
+    "@tanstack/react-query": "5.105.1",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "lucide-react": "0.468.0",
+    "next": "16.4.6",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "react-hook-form": "7.91.0",
+    "recharts": "3.10.1",
+    "sonner": "2.0.8",
+    "tailwind-merge": "3.7.0",
+    "tailwindcss": "4.1.14",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.55.0",
+    "@testing-library/jest-dom": "7.0.1",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.8",
+    "@types/node": "22.18.12",
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.2",
+    "jsdom": "29.1.1",
+    "prettier": "3.6.2",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12"
+  }
+}

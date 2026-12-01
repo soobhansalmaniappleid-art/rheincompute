@@ -1,0 +1,7 @@
+---
+- name: Install read-only RheinCompute node telemetry agent
+  hosts: gpu_nodes
+  become: true
+  roles:
+    - common
+    - node-agent

@@ -1,0 +1,186 @@
+// Hosted AI API: customer projects, keys, usage, data-processing overview and the admin catalog.
+export const ai: Record<string, string> = {
+  // Navigation and headings
+  "AI API": "KI-API",
+  "Hosted AI API": "Gehostete KI-API",
+  "CUSTOMER / AI API": "KUNDE / KI-API",
+  "CUSTOMER / AI API / PROJECT": "KUNDE / KI-API / PROJEKT",
+  "CONTROL PLANE / AI API": "STEUERUNGSEBENE / KI-API",
+  "← AI API": "← KI-API",
+  "One OpenAI-compatible endpoint for models hosted by EU providers. Create a project per end customer to get separate keys, budgets, usage reports and a data-processing overview.":
+    "Ein OpenAI-kompatibler Endpunkt für Modelle bei EU-Anbietern. Legen Sie pro Endkunde ein Projekt an – mit eigenen Schlüsseln, Budgets, Nutzungsberichten und einer Übersicht zur Datenverarbeitung.",
+  "EU inference providers, the models customers can call, provider cost and customer price per million tokens.":
+    "EU-Inferenzanbieter, die für Kunden freigegebenen Modelle, Anbieterkosten und Kundenpreis pro Million Tokens.",
+  "The AI API is activated after a short review. You can prepare projects and keys now; requests are accepted once your organization is enabled. Contact Support to start the review.":
+    "Die KI-API wird nach einer kurzen Prüfung freigeschaltet. Projekte und Schlüssel können Sie schon jetzt anlegen; Anfragen werden angenommen, sobald Ihre Organisation freigeschaltet ist. Wenden Sie sich für die Prüfung an den Support.",
+
+  // Overview
+  "Available credit": "Verfügbares Guthaben",
+  Projects: "Projekte",
+  Project: "Projekt",
+  Endpoint: "Endpunkt",
+  "Use any OpenAI-compatible SDK with this base URL and a project key.":
+    "Nutzen Sie ein beliebiges OpenAI-kompatibles SDK mit dieser Basis-URL und einem Projektschlüssel.",
+  "Prompts and answers pass through and are not stored. Usage is billed per token from your prepaid credit.":
+    "Eingaben und Antworten werden nur durchgereicht und nicht gespeichert. Abgerechnet wird pro Token aus Ihrem Guthaben.",
+  "Top up credit": "Guthaben aufladen",
+  "No models are available yet.": "Noch keine Modelle verfügbar.",
+  "Processed in": "Verarbeitet in",
+  Input: "Eingabe",
+  Output: "Ausgabe",
+  Yes: "Ja",
+  No: "Nein",
+  "No projects yet. Create one per end customer.": "Noch keine Projekte. Legen Sie eines pro Endkunde an.",
+  "This month": "Dieser Monat",
+  "Monthly budget": "Monatsbudget",
+  "Requests / minute": "Anfragen / Minute",
+  "New project": "Neues Projekt",
+  "Project name (for example the end customer)": "Projektname (z. B. der Endkunde)",
+  "Monthly budget in EUR (optional)": "Monatsbudget in EUR (optional)",
+  "Requests per minute per key": "Anfragen pro Minute und Schlüssel",
+  "Create project": "Projekt anlegen",
+  "Project created": "Projekt angelegt",
+  "Could not create the project": "Das Projekt konnte nicht angelegt werden",
+
+  // Project
+  "Data processing": "Datenverarbeitung",
+  "Project sections": "Projektbereiche",
+  "This project is archived. Its keys no longer work.":
+    "Dieses Projekt ist archiviert. Seine Schlüssel funktionieren nicht mehr.",
+  "Active keys": "Aktive Schlüssel",
+  "New key — copy it now": "Neuer Schlüssel – jetzt kopieren",
+  "It is shown only once. We keep only a fingerprint.":
+    "Er wird nur einmal angezeigt. Wir speichern nur einen Fingerabdruck.",
+  "Base URL:": "Basis-URL:",
+  "Copy key": "Schlüssel kopieren",
+  Copied: "Kopiert",
+  Done: "Fertig",
+  "No keys yet.": "Noch keine Schlüssel.",
+  Key: "Schlüssel",
+  "Last used": "Zuletzt genutzt",
+  Revoke: "Widerrufen",
+  "New key": "Neuer Schlüssel",
+  "Key name (for example the application)": "Schlüsselname (z. B. die Anwendung)",
+  "Create key": "Schlüssel erstellen",
+  "Key created": "Schlüssel erstellt",
+  "Revoke key": "Schlüssel widerrufen",
+  "Applications using this key stop working immediately.":
+    "Anwendungen mit diesem Schlüssel funktionieren sofort nicht mehr.",
+  "Key revoked": "Schlüssel widerrufen",
+  "By model": "Nach Modell",
+  "By key": "Nach Schlüssel",
+  "No requests in this month.": "In diesem Monat keine Anfragen.",
+  "Project name": "Projektname",
+  Save: "Speichern",
+  "Project saved": "Projekt gespeichert",
+  "When the budget is used up, requests are refused until the next month or until you raise it.":
+    "Ist das Budget aufgebraucht, werden Anfragen bis zum nächsten Monat oder bis zur Erhöhung abgelehnt.",
+  "Archive project": "Projekt archivieren",
+  "Archiving revokes all keys of this project. Usage history stays available.":
+    "Beim Archivieren werden alle Schlüssel des Projekts widerrufen. Der Nutzungsverlauf bleibt erhalten.",
+  Archive: "Archivieren",
+  "All keys of this project stop working immediately.":
+    "Alle Schlüssel dieses Projekts funktionieren sofort nicht mehr.",
+  "Project archived": "Projekt archiviert",
+
+  // Data-processing overview
+  "Data-processing overview": "Übersicht zur Datenverarbeitung",
+  Generated: "Erstellt",
+  "Our operator details are not published yet. Do not hand this overview to your customer until they are.":
+    "Unsere Betreiberangaben sind noch nicht veröffentlicht. Geben Sie diese Übersicht erst danach an Ihren Kunden weiter.",
+  "Requests currently pass through places outside the EU/EEA:":
+    "Anfragen laufen derzeit über Orte außerhalb von EU/EWR:",
+  "Do not send personal data until this is resolved or covered by a transfer mechanism.":
+    "Senden Sie keine personenbezogenen Daten, bis dies behoben oder durch einen Übermittlungsmechanismus abgedeckt ist.",
+  Processor: "Auftragsverarbeiter",
+  "Not published yet": "Noch nicht veröffentlicht",
+  "Path of a request": "Weg einer Anfrage",
+  "Your application sends the request to the RheinCompute API.":
+    "Ihre Anwendung sendet die Anfrage an die RheinCompute-API.",
+  "RheinCompute checks the key, budget and credit:": "RheinCompute prüft Schlüssel, Budget und Guthaben:",
+  "The request is forwarded to the model provider, which generates the answer.":
+    "Die Anfrage wird an den Modellanbieter weitergeleitet, der die Antwort erzeugt.",
+  "Sub-processors (model providers)": "Unterauftragsverarbeiter (Modellanbieter)",
+  "No model provider is active.": "Kein Modellanbieter ist aktiv.",
+  Location: "Standort",
+  "Data processing agreement": "Auftragsverarbeitungsvertrag",
+  "Used in the last 90 days": "In den letzten 90 Tagen genutzt",
+  "Not linked": "Nicht verlinkt",
+  "What RheinCompute stores": "Was RheinCompute speichert",
+  "Kept for": "Aufbewahrt für",
+  "days, then deleted.": "Tage, danach gelöscht.",
+  "What RheinCompute does not store": "Was RheinCompute nicht speichert",
+  "The model provider processes the content under its own terms; its retention is stated in the linked agreement. This overview lists facts from our configuration and is not legal advice.":
+    "Der Modellanbieter verarbeitet die Inhalte nach seinen eigenen Bedingungen; seine Speicherdauer steht im verlinkten Vertrag. Diese Übersicht gibt Fakten aus unserer Konfiguration wieder und ist keine Rechtsberatung.",
+  "Time of each request": "Zeitpunkt jeder Anfrage",
+  "API key and project": "API-Schlüssel und Projekt",
+  "Input and output token counts": "Anzahl der Eingabe- und Ausgabe-Tokens",
+  "HTTP status and duration": "HTTP-Status und Dauer",
+  "Calculated price": "Berechneter Preis",
+  "Prompts and messages": "Eingaben und Nachrichten",
+  "Model outputs": "Antworten des Modells",
+  "Embedding inputs and vectors": "Embedding-Eingaben und -Vektoren",
+
+  // Admin
+  "No provider yet. Add one below, store its API key and run the connection test.":
+    "Noch kein Anbieter. Legen Sie unten einen an, hinterlegen Sie den API-Schlüssel und führen Sie den Verbindungstest aus.",
+  Stored: "Hinterlegt",
+  Missing: "Fehlt",
+  "New API key": "Neuer API-Schlüssel",
+  Store: "Hinterlegen",
+  "Connection test": "Verbindungstest",
+  "Not tested": "Nicht getestet",
+  Test: "Testen",
+  "Connection works": "Verbindung funktioniert",
+  Enable: "Aktivieren",
+  Disable: "Deaktivieren",
+  Edit: "Bearbeiten",
+  "API key": "API-Schlüssel",
+  Cancel: "Abbrechen",
+  "Provider enabled": "Anbieter aktiviert",
+  "Provider disabled": "Anbieter deaktiviert",
+  "Provider saved": "Anbieter gespeichert",
+  "API key stored": "API-Schlüssel hinterlegt",
+  "Models offered by": "Modelle von",
+  "Use one of these exact names as the upstream model.":
+    "Verwenden Sie einen dieser Namen exakt als Anbieter-Modell.",
+  "Add provider": "Anbieter hinzufügen",
+  "Changing the base URL disables the provider until the connection test passes again. The API key is stored encrypted and never shown again.":
+    "Eine geänderte Basis-URL deaktiviert den Anbieter, bis der Verbindungstest wieder besteht. Der API-Schlüssel wird verschlüsselt gespeichert und nie wieder angezeigt.",
+  "OpenAI-compatible base URL (https, ending before /chat/completions)":
+    "OpenAI-kompatible Basis-URL (https, endet vor /chat/completions)",
+  "Country of processing (ISO code)": "Land der Verarbeitung (ISO-Code)",
+  "Region or data centre": "Region oder Rechenzentrum",
+  "Link to the provider's data processing agreement": "Link zum Auftragsverarbeitungsvertrag des Anbieters",
+  "Link to the provider's privacy policy": "Link zur Datenschutzerklärung des Anbieters",
+  "Save provider": "Anbieter speichern",
+  "No model yet.": "Noch kein Modell.",
+  "Input cost → price": "Eingabe: Kosten → Preis",
+  "Output cost → price": "Ausgabe: Kosten → Preis",
+  "Price source": "Preisquelle",
+  "Model enabled": "Modell aktiviert",
+  "Model disabled": "Modell deaktiviert",
+  "Model saved": "Modell gespeichert",
+  "Edit model": "Modell bearbeiten",
+  "Add model": "Modell hinzufügen",
+  "Copy the provider cost from its official price page and enter that page as the source. The customer price cannot be lower than the cost.":
+    "Übernehmen Sie die Anbieterkosten von der offiziellen Preisseite und tragen Sie diese Seite als Quelle ein. Der Kundenpreis darf nicht unter den Kosten liegen.",
+  "Name customers use (lowercase, for example llama-3.3-70b)":
+    "Name für Kunden (Kleinbuchstaben, z. B. llama-3.3-70b)",
+  "Upstream model name at the provider": "Modellname beim Anbieter",
+  "Provider cost, input (EUR per 1M tokens)": "Anbieterkosten, Eingabe (EUR pro 1 Mio. Tokens)",
+  "Provider cost, output (EUR per 1M tokens)": "Anbieterkosten, Ausgabe (EUR pro 1 Mio. Tokens)",
+  "Customer price, input (EUR per 1M tokens)": "Kundenpreis, Eingabe (EUR pro 1 Mio. Tokens)",
+  "Customer price, output (EUR per 1M tokens)": "Kundenpreis, Ausgabe (EUR pro 1 Mio. Tokens)",
+  "Provider price page": "Preisseite des Anbieters",
+  "Price checked on": "Preis geprüft am",
+  "Offer streaming (only after checking that the provider returns token usage in streams)":
+    "Streaming anbieten (erst nachdem geprüft ist, dass der Anbieter im Stream die Token-Nutzung liefert)",
+  "Save model": "Modell speichern",
+  "Usage and margin": "Nutzung und Marge",
+  "No AI API usage in this month.": "In diesem Monat keine Nutzung der KI-API.",
+  "Tokens in / out": "Tokens ein / aus",
+  Charged: "Berechnet",
+  Margin: "Marge",
+  "Without usage data": "Ohne Nutzungsdaten",
+};

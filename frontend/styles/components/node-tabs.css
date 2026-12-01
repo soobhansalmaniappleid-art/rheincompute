@@ -1,0 +1,13 @@
+/* Node detail tabs. */
+
+.node-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block: 1rem;
+}
+
+.node-tabs [aria-selected="true"] {
+  border-color: var(--violet);
+  font-weight: 600;
+}

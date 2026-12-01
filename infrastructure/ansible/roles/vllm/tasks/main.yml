@@ -1,0 +1,13 @@
+---
+- name: Pull the reviewed vLLM image
+  ansible.builtin.command:
+    argv: [docker, compose, --env-file, .env, pull, vllm]
+    chdir: "{{ stack_root }}"
+  register: vllm_pull
+  changed_when: "'Downloaded' in vllm_pull.stderr or 'Pulled' in vllm_pull.stderr"
+- name: Deploy configured vLLM inference
+  ansible.builtin.command:
+    argv: [docker, compose, --env-file, .env, up, -d, vllm]
+    chdir: "{{ stack_root }}"
+  register: vllm_start
+  changed_when: "'Started' in vllm_start.stderr or 'Recreated' in vllm_start.stderr or 'Created' in vllm_start.stderr"

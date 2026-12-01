@@ -1,0 +1,93 @@
+/* Section headings and the service card grid. */
+
+.section {
+  padding-top: 115px;
+  padding-bottom: 115px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 55px;
+  margin-bottom: 43px;
+}
+
+.section-heading h2,
+.dark-grid h2,
+.cta-section h2,
+.page-hero h1 {
+  font-size: clamp(40px, 4.7vw, 70px);
+  line-height: 1.05;
+  letter-spacing: -0.06em;
+  font-weight: 500;
+  max-width: 800px;
+  margin: 19px 0 0;
+}
+
+.section-heading p {
+  max-width: 285px;
+  color: var(--muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
+.section-kicker {
+  color: var(--violet);
+  font-weight: 500;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+
+.service-card {
+  min-height: 315px;
+  padding: 22px 25px 30px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: #ffffff69;
+  transition: background 0.2s;
+}
+
+.service-card:hover {
+  background: #fff;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  font: 11px var(--font-mono);
+  color: var(--muted);
+}
+
+.card-arrow {
+  font-size: 19px;
+  color: var(--violet);
+}
+
+.card-symbol {
+  display: grid;
+  place-items: center;
+  width: 67px;
+  height: 67px;
+  margin: 50px 0 28px;
+  background: var(--accent-soft);
+  color: var(--violet);
+  font-size: 39px;
+}
+
+.service-card h3 {
+  font-size: 20px;
+  letter-spacing: -0.03em;
+  margin-bottom: 9px;
+}
+
+.service-card p {
+  color: var(--muted);
+  line-height: 1.5;
+  font-size: 14px;
+}

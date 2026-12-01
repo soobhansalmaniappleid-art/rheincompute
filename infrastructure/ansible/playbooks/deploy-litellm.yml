@@ -1,0 +1,8 @@
+---
+- name: deploy litellm on a registered GPU node
+  hosts: gpu_nodes
+  become: true
+  gather_facts: true
+  roles:
+    - gpu-stack
+    - litellm

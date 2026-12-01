@@ -1,0 +1,17 @@
+{
+  "uid": "rhein-gpu-node",
+  "title": "RheinCompute · GPU Node",
+  "timezone": "browser",
+  "schemaVersion": 41,
+  "version": 1,
+  "refresh": "30s",
+  "time": { "from": "now-6h", "to": "now" },
+  "panels": [
+    { "id": 1, "title": "GPU utilization", "type": "timeseries", "gridPos": { "x": 0, "y": 0, "w": 12, "h": 8 }, "datasource": { "type": "prometheus", "uid": "rhein-prometheus" }, "targets": [{ "expr": "DCGM_FI_DEV_GPU_UTIL", "refId": "A" }], "fieldConfig": { "defaults": { "unit": "percent", "min": 0, "max": 100 }, "overrides": [] } },
+    { "id": 2, "title": "GPU memory used (MiB)", "type": "timeseries", "gridPos": { "x": 12, "y": 0, "w": 12, "h": 8 }, "datasource": { "type": "prometheus", "uid": "rhein-prometheus" }, "targets": [{ "expr": "DCGM_FI_DEV_FB_USED", "refId": "A" }], "fieldConfig": { "defaults": { "unit": "none" }, "overrides": [] } },
+    { "id": 3, "title": "GPU temperature", "type": "timeseries", "gridPos": { "x": 0, "y": 8, "w": 12, "h": 8 }, "datasource": { "type": "prometheus", "uid": "rhein-prometheus" }, "targets": [{ "expr": "DCGM_FI_DEV_GPU_TEMP", "refId": "A" }], "fieldConfig": { "defaults": { "unit": "celsius" }, "overrides": [] } },
+    { "id": 4, "title": "vLLM availability", "type": "timeseries", "gridPos": { "x": 12, "y": 8, "w": 12, "h": 8 }, "datasource": { "type": "prometheus", "uid": "rhein-prometheus" }, "targets": [{ "expr": "up{job=\"vllm\"}", "refId": "A" }], "fieldConfig": { "defaults": { "min": 0, "max": 1 }, "overrides": [] } },
+    { "id": 5, "title": "Host CPU usage", "type": "timeseries", "gridPos": { "x": 0, "y": 16, "w": 12, "h": 8 }, "datasource": { "type": "prometheus", "uid": "rhein-prometheus" }, "targets": [{ "expr": "100 * (1 - avg(rate(node_cpu_seconds_total{mode=\"idle\"}[5m])))", "refId": "A" }], "fieldConfig": { "defaults": { "unit": "percent", "min": 0, "max": 100 }, "overrides": [] } },
+    { "id": 6, "title": "Host disk free", "type": "timeseries", "gridPos": { "x": 12, "y": 16, "w": 12, "h": 8 }, "datasource": { "type": "prometheus", "uid": "rhein-prometheus" }, "targets": [{ "expr": "node_filesystem_avail_bytes{mountpoint=\"/\"}", "refId": "A" }], "fieldConfig": { "defaults": { "unit": "bytes" }, "overrides": [] } }
+  ]
+}

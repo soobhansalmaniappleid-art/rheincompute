@@ -1,0 +1,45 @@
+---
+- name: Prepare a registered private GPU host
+  hosts: gpu_nodes
+  become: true
+  gather_facts: true
+  vars:
+    docker_repo_key: /etc/apt/keyrings/docker.asc
+    nvidia_repo_key: /usr/share/keyrings/nvidia-container-toolkit-keyring.gpg
+  pre_tasks:
+    - name: Require the reviewed platform and package versions
+      ansible.builtin.assert:
+        that:
+          - ansible_distribution == 'Ubuntu'
+          - ansible_distribution_version == '24.04'
+          - ansible_architecture == 'x86_64'
+          - docker_engine_version is defined
+          - containerd_version is defined
+          - compose_plugin_version is defined
+          - buildx_plugin_version is defined
+          - nvidia_container_toolkit_version is defined
+          - cuda_probe_image is defined
+          - "'@sha256:' in cuda_probe_image"
+          - wireguard_config_file is defined
+          - admin_ssh_cidr is defined
+          - management_wireguard_ip is defined
+          - wireguard_port is defined
+          - confirm_firewall | default(false) | bool
+  roles:
+    - common
+    - nvidia-driver
+    - docker
+    - nvidia-container-toolkit
+    - wireguard
+    - firewall
+    - docker-access
+  post_tasks:
+    - name: Apply changed runtime configuration
+      ansible.builtin.meta: flush_handlers
+    - name: Verify host GPU
+      ansible.builtin.command: nvidia-smi
+      changed_when: false
+    - name: Verify GPU access from a reviewed CUDA container
+      ansible.builtin.command:
+        argv: [docker, run, --rm, --gpus, all, "{{ cuda_probe_image }}", nvidia-smi]
+      changed_when: false

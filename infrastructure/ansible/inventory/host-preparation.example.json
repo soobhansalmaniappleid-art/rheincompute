@@ -1,0 +1,14 @@
+{
+  "docker_engine_version": "REPLACE_WITH_REVIEWED_DOCKER_APT_VERSION",
+  "containerd_version": "REPLACE_WITH_REVIEWED_CONTAINERD_APT_VERSION",
+  "compose_plugin_version": "REPLACE_WITH_REVIEWED_COMPOSE_APT_VERSION",
+  "buildx_plugin_version": "REPLACE_WITH_REVIEWED_BUILDX_APT_VERSION",
+  "nvidia_container_toolkit_version": "REPLACE_WITH_REVIEWED_TOOLKIT_APT_VERSION",
+  "install_nvidia_driver": false,
+  "cuda_probe_image": "nvidia/cuda@sha256:REPLACE_WITH_REVIEWED_IMAGE_DIGEST",
+  "wireguard_config_file": "/run/rheincompute/gpu-nodes/REPLACE_NODE_ID.wg.conf",
+  "admin_ssh_cidr": "10.0.0.1/32",
+  "management_wireguard_ip": "10.0.0.1",
+  "wireguard_port": 51820,
+  "confirm_firewall": true
+}

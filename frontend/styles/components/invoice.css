@@ -1,0 +1,32 @@
+/* Invoice breakdown. */
+
+.invoice-details {
+  max-width: 48rem;
+  margin-block: 1rem;
+}
+
+.invoice-details dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 0.4rem;
+}
+
+.invoice-details dd {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.invoice-details .invoice-total {
+  border-top: 1px solid currentColor;
+  margin-top: 0.5rem;
+  font-weight: 600;
+}
+
+.invoice-details details {
+  margin-top: 1rem;
+}
+
+.invoice-details summary {
+  cursor: pointer;
+}

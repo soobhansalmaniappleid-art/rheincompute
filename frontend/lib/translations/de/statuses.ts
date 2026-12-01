@@ -1,0 +1,22 @@
+// API state values as rendered by <Status> (underscores become spaces).
+export const statuses: Record<string, string> = {
+  archived: "Archiviert",
+  inactive: "Inaktiv",
+  "installed unverified": "Installiert, ungeprüft",
+  maintenance: "Wartung",
+  online: "Online",
+  published: "Veröffentlicht",
+  registering: "Wird registriert",
+  retired: "Außer Betrieb",
+  unavailable: "Nicht verfügbar",
+  unknown: "Unbekannt",
+  revoked: "Widerrufen",
+  expired: "Abgelaufen",
+  "customer owned": "Im Eigentum des Kunden",
+  "customer provided": "Vom Kunden bereitgestellt",
+  "rheincompute managed": "Von RheinCompute verwaltet",
+  "external provider": "Externer Provider",
+  "restart inference": "Inferenz neu starten",
+  "stop inference": "Inferenz stoppen",
+  "prepare host": "Host vorbereiten",
+};

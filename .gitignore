@@ -1,0 +1,24 @@
+.env
+**/.env
+**/__pycache__/
+**/.pytest_cache/
+**/.next/
+**/node_modules/
+**/.venv/
+**/*.egg-info/
+*.age
+*.age.partial
+*.pyc
+.DS_Store
+**/*.host.json
+**/*.wg.conf
+**/wg0.conf
+**/id_ed25519*
+**/known_hosts
+
+**/*.agent.json
+/artifacts/google/
+
+# Playwright output
+frontend/test-results/
+frontend/playwright-report/

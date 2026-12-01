@@ -1,0 +1,37 @@
+www.{$PUBLIC_DOMAIN} {
+	redir https://{$PUBLIC_DOMAIN}{uri} permanent
+}
+
+{$PUBLIC_DOMAIN} {
+	handle /api/v1/agents/telemetry {
+		reverse_proxy backend:8000
+	}
+	handle /api/v1/agent/* {
+		reverse_proxy backend:8000
+	}
+	# Stripe signatures cover the raw body, so the webhook bypasses the frontend proxy.
+	handle /api/v1/billing/stripe/webhook {
+		reverse_proxy backend:8000
+	}
+	# Hosted AI API (OpenAI-compatible); long model answers need generous timeouts and no buffering.
+	handle /ai/v1/* {
+		reverse_proxy backend:8000 {
+			flush_interval -1
+			transport http {
+				response_header_timeout 190s
+			}
+		}
+	}
+	# Compression only for the web app, so streamed API answers are never held back.
+	handle {
+		encode zstd gzip
+		reverse_proxy frontend:3000
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		X-Frame-Options DENY
+		-Server
+	}
+}

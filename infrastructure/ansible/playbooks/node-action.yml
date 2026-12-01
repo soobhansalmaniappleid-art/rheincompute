@@ -1,0 +1,32 @@
+---
+- name: Apply an approved inference action
+  hosts: gpu_nodes
+  become: true
+  gather_facts: false
+  tasks:
+    - name: Restrict accepted actions
+      ansible.builtin.assert:
+        that:
+          - node_action is defined
+          - node_action in ['stop_inference', 'restart_inference']
+    - name: Stop inference
+      ansible.builtin.command:
+        argv: [docker, compose, --env-file, .env, stop, vllm]
+        chdir: /srv/rheincompute
+      when: node_action == 'stop_inference'
+    - name: Confirm inference is stopped
+      ansible.builtin.command:
+        argv: [docker, compose, --env-file, .env, ps, --status, running, --quiet, vllm]
+        chdir: /srv/rheincompute
+      register: running_inference
+      changed_when: false
+      when: node_action == 'stop_inference'
+    - name: Require no running inference container
+      ansible.builtin.assert:
+        that: running_inference.stdout | trim == ''
+      when: node_action == 'stop_inference'
+    - name: Restart inference
+      ansible.builtin.command:
+        argv: [docker, compose, --env-file, .env, up, -d, --force-recreate, vllm]
+        chdir: /srv/rheincompute
+      when: node_action == 'restart_inference'

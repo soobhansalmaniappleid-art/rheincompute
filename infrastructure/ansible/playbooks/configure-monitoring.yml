@@ -1,0 +1,10 @@
+---
+- name: configure monitoring on a registered GPU node
+  hosts: gpu_nodes
+  become: true
+  gather_facts: true
+  vars:
+    copy_secret_env: false
+  roles:
+    - gpu-stack
+    - monitoring

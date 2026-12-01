@@ -1,0 +1,9 @@
+---
+- name: configure firewall on a registered GPU node
+  hosts: gpu_nodes
+  become: true
+  gather_facts: true
+  roles:
+    - common
+    - firewall
+    - docker-access

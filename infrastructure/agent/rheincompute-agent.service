@@ -1,0 +1,25 @@
+[Unit]
+Description=RheinCompute read-only node telemetry
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=rhein-agent
+Group=rhein-agent
+ExecStart=/usr/bin/python3 /usr/local/lib/rheincompute-agent/collector.py
+Restart=on-failure
+RestartSec=30
+StateDirectory=rheincompute-agent
+StateDirectoryMode=0700
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+MemoryMax=96M
+CPUQuota=10%
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,5 @@
+---
+stack_root: /srv/rheincompute
+source_root: "{{ playbook_dir }}/../../gpu-node"
+copy_secret_env: true
+deployment_env_overrides: {}

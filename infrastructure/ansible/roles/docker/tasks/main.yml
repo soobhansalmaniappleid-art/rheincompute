@@ -1,0 +1,38 @@
+---
+- name: Require reviewed Docker package versions
+  ansible.builtin.assert:
+    that:
+      - ansible_distribution == 'Ubuntu'
+      - ansible_distribution_version == '24.04'
+      - ansible_architecture == 'x86_64'
+      - docker_engine_version is defined
+      - containerd_version is defined
+      - compose_plugin_version is defined
+      - buildx_plugin_version is defined
+- name: Install Docker repository signing key
+  ansible.builtin.get_url:
+    url: https://download.docker.com/linux/ubuntu/gpg
+    dest: "{{ docker_repo_key }}"
+    mode: '0644'
+- name: Configure Docker apt repository
+  ansible.builtin.copy:
+    dest: /etc/apt/sources.list.d/docker.sources
+    mode: '0644'
+    content: |
+      Types: deb
+      URIs: https://download.docker.com/linux/ubuntu
+      Suites: noble
+      Components: stable
+      Architectures: amd64
+      Signed-By: {{ docker_repo_key }}
+- name: Install Docker Engine and Compose
+  ansible.builtin.apt:
+    name:
+      - "docker-ce={{ docker_engine_version }}"
+      - "docker-ce-cli={{ docker_engine_version }}"
+      - "containerd.io={{ containerd_version }}"
+      - "docker-buildx-plugin={{ buildx_plugin_version }}"
+      - "docker-compose-plugin={{ compose_plugin_version }}"
+    state: present
+    update_cache: true
+  notify: Restart Docker

@@ -1,0 +1,8 @@
+---
+- name: install nvidia container toolkit on a registered GPU node
+  hosts: gpu_nodes
+  become: true
+  gather_facts: true
+  roles:
+    - common
+    - nvidia-container-toolkit

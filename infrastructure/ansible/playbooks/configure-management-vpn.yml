@@ -1,0 +1,14 @@
+---
+- name: Configure the control-plane WireGuard peer
+  hosts: control_plane
+  become: true
+  gather_facts: true
+  pre_tasks:
+    - name: Require an approved private WireGuard configuration
+      ansible.builtin.assert:
+        that:
+          - ansible_distribution == 'Ubuntu'
+          - wireguard_config_file is defined
+  roles:
+    - common
+    - wireguard

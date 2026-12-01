@@ -1,0 +1,13 @@
+---
+- name: Pull the reviewed gateway, database and TLS proxy images
+  ansible.builtin.command:
+    argv: [docker, compose, --env-file, .env, pull, litellm-postgres, litellm, caddy]
+    chdir: "{{ stack_root }}"
+  register: gateway_pull
+  changed_when: "'Downloaded' in gateway_pull.stderr or 'Pulled' in gateway_pull.stderr"
+- name: Deploy the private gateway and public TLS proxy
+  ansible.builtin.command:
+    argv: [docker, compose, --env-file, .env, up, -d, litellm-postgres, litellm, caddy]
+    chdir: "{{ stack_root }}"
+  register: gateway_start
+  changed_when: "'Started' in gateway_start.stderr or 'Recreated' in gateway_start.stderr or 'Created' in gateway_start.stderr"

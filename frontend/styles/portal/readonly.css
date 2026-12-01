@@ -1,0 +1,7 @@
+/* The API enforces this role; the matching UI suppresses controls that cannot succeed. */
+
+.portal.readonly .portal-main form,
+.portal.readonly .portal-main button.action-link,
+.portal.readonly .mutation-control {
+  display: none;
+}

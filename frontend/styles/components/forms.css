@@ -1,0 +1,96 @@
+/* Form shells, fields and messages. */
+
+.form-shell {
+  max-width: 810px;
+  margin: 0 auto;
+  padding: 70px 0 110px;
+}
+
+.form-shell h1 {
+  font-size: clamp(38px, 5vw, 65px);
+  letter-spacing: -0.06em;
+  margin: 15px 0;
+}
+
+.form-shell > p {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.5;
+  margin-bottom: 35px;
+}
+
+.form-card {
+  padding: 36px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 10px 10px 0 #dcd1ee70;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.field.full {
+  grid-column: 1/-1;
+}
+
+.field label {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 13px 14px;
+  border-radius: 0;
+  color: var(--ink);
+  outline: none;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  border-color: var(--violet);
+  box-shadow: 0 0 0 2px var(--focus-ring);
+}
+
+.field textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+
+.form-message {
+  padding: 14px 16px;
+  background: var(--accent-soft);
+  color: var(--violet-dark);
+  margin: 12px 0;
+}
+
+.form-error {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.form-links {
+  display: flex;
+  gap: 20px;
+  margin-top: 22px;
+  font-size: 14px;
+}
+
+.form-links a {
+  color: var(--violet);
+}

@@ -1,0 +1,22 @@
+/* Inline record actions and one-time secret display. */
+
+.action-link {
+  display: block;
+  border: 0;
+  background: transparent;
+  color: var(--violet);
+  padding: 8px 0;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.secret-display {
+  display: block;
+  padding: 18px;
+  background: var(--night);
+  color: var(--lime);
+  overflow-wrap: anywhere;
+  margin: 15px 0;
+  font-size: 14px;
+}

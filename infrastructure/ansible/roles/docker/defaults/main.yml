@@ -1,0 +1,2 @@
+---
+docker_repo_key: /etc/apt/keyrings/docker.asc

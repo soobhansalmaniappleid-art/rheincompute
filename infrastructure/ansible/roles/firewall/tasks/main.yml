@@ -1,0 +1,46 @@
+---
+- name: Require explicit firewall approval and management paths
+  ansible.builtin.assert:
+    that:
+      - confirm_firewall | default(false) | bool
+      - admin_ssh_cidr is defined
+      - management_wireguard_ip is defined
+      - wireguard_port is defined
+- name: Inspect existing firewall rules
+  ansible.builtin.command: ufw show added
+  register: existing_rules
+  changed_when: false
+- name: Reject existing firewall rules outside the managed policy
+  ansible.builtin.assert:
+    that:
+      - (existing_rules.stdout_lines | select('match', '^ufw ') | map('regex_replace', '/32', '') | map('trim') | list | difference(managed_rules | map('regex_replace', '/32', '') | list)) | length == 0
+    fail_msg: Existing firewall rules require operator review. Use a fresh dedicated node or review and remove unrecognized rules before preparation.
+  vars:
+    managed_rules:
+      - "ufw allow from {{ admin_ssh_cidr }} to any port 22 proto tcp"
+      - "ufw allow 80/tcp"
+      - "ufw allow 443/tcp"
+      - "ufw allow {{ wireguard_port }}/udp"
+      - "ufw allow from {{ management_wireguard_ip }} to any port 4000 proto tcp"
+      - "ufw allow from {{ management_wireguard_ip }} to any port 9090 proto tcp"
+      - "ufw allow from {{ management_wireguard_ip }} to any port 3000 proto tcp"
+- name: Allow SSH only from the approved management network
+  ansible.builtin.command: "ufw allow from {{ admin_ssh_cidr }} to any port 22 proto tcp"
+  changed_when: false
+- name: Allow customer HTTPS and certificate issuance
+  ansible.builtin.command: "ufw allow {{ item }}/tcp"
+  loop: [80, 443]
+  changed_when: false
+- name: Allow management services only from the control-plane WireGuard peer
+  ansible.builtin.command: "ufw allow from {{ management_wireguard_ip }} to any port {{ item }} proto tcp"
+  loop: [4000, 9090, 3000]
+  changed_when: false
+- name: Allow private WireGuard UDP
+  ansible.builtin.command: "ufw allow {{ wireguard_port }}/udp"
+  changed_when: false
+- name: Deny unspecified inbound host traffic
+  ansible.builtin.command: ufw default deny incoming
+  changed_when: false
+- name: Enable restrictive host firewall
+  ansible.builtin.command: ufw --force enable
+  changed_when: false

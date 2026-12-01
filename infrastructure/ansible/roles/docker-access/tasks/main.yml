@@ -1,0 +1,44 @@
+---
+- name: Require validated management addresses
+  ansible.builtin.assert:
+    that:
+      - wireguard_ip is defined
+      - management_wireguard_ip is defined
+      - wireguard_ip is match('^[0-9.]+$')
+      - management_wireguard_ip is match('^[0-9./]+$')
+- name: Require the supported Docker iptables firewall backend
+  ansible.builtin.command: iptables -S DOCKER-USER
+  changed_when: false
+- name: Install private Docker access policy
+  ansible.builtin.template:
+    src: docker-access.sh.j2
+    dest: /usr/local/sbin/rheincompute-docker-access
+    owner: root
+    group: root
+    mode: '0700'
+  notify: Reload Docker management access policy
+- name: Persist the Docker access policy across daemon restarts
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/rheincompute-docker-access.service
+    mode: '0644'
+    content: |
+      [Unit]
+      Description=RheinCompute private Docker management access
+      After=docker.service wg-quick@wg0.service
+      Requires=docker.service
+      PartOf=docker.service
+
+      [Service]
+      Type=oneshot
+      RemainAfterExit=yes
+      ExecStart=/usr/local/sbin/rheincompute-docker-access
+
+      [Install]
+      WantedBy=multi-user.target docker.service
+  notify: Reload Docker management access policy
+- name: Activate Docker access policy
+  ansible.builtin.systemd:
+    name: rheincompute-docker-access
+    daemon_reload: true
+    enabled: true
+    state: started

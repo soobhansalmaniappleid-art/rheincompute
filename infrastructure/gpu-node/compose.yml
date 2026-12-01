@@ -1,0 +1,147 @@
+services:
+  litellm-postgres:
+    image: postgres:17.6-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: litellm
+      POSTGRES_USER: litellm
+      POSTGRES_PASSWORD: ${LITELLM_POSTGRES_PASSWORD:?Set LITELLM_POSTGRES_PASSWORD}
+    volumes:
+      - /srv/data/litellm-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U litellm -d litellm"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks: [data]
+
+  vllm:
+    image: ${VLLM_IMAGE:?Pin a reviewed vLLM image digest}
+    restart: unless-stopped
+    ipc: host
+    environment:
+      HF_TOKEN: ${HF_TOKEN:-}
+    volumes:
+      - /srv/models/huggingface:/root/.cache/huggingface
+      - /srv/cache/vllm:/root/.cache/vllm
+    command:
+      - --model
+      - ${MODEL_ID:?Set the reviewed model ID}
+      - --served-model-name
+      - customer-model
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --max-model-len
+      - ${MAX_MODEL_LEN:?Set context after GPU sizing}
+      - --tensor-parallel-size
+      - ${TENSOR_PARALLEL_SIZE:-1}
+      - --gpu-memory-utilization
+      - ${GPU_MEMORY_UTILIZATION:-0.9}
+      - --revision
+      - ${MODEL_REVISION:-main}
+      - --api-key
+      - ${VLLM_INTERNAL_KEY:?Set VLLM_INTERNAL_KEY}
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: ${GPU_DEVICE_COUNT:-1}
+              capabilities: [gpu]
+    # Outbound model downloads need a routed bridge; no vLLM port is published.
+    networks: [inference, model_download]
+
+  litellm:
+    image: ${LITELLM_IMAGE:?Pin a reviewed LiteLLM image digest}
+    restart: unless-stopped
+    command: ["--config", "/app/config.yaml", "--port", "4000"]
+    environment:
+      DATABASE_URL: ${LITELLM_DATABASE_URL:?Set the private LiteLLM database URL}
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:?Set LITELLM_MASTER_KEY}
+      LITELLM_SALT_KEY: ${LITELLM_SALT_KEY:?Set LITELLM_SALT_KEY}
+      VLLM_INTERNAL_KEY: ${VLLM_INTERNAL_KEY:?Set VLLM_INTERNAL_KEY}
+    volumes:
+      - ./litellm.yaml:/app/config.yaml:ro
+    ports:
+      - "${WIREGUARD_IP:?Set the node WireGuard IP}:4000:4000"
+    depends_on:
+      litellm-postgres:
+        condition: service_healthy
+      vllm:
+        condition: service_started
+    networks: [edge, inference, data]
+
+  caddy:
+    image: caddy:2.10.2-alpine
+    restart: unless-stopped
+    environment:
+      GPU_NODE_DOMAIN: ${GPU_NODE_DOMAIN:?Set the API domain}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - /srv/data/caddy:/data
+      - /srv/data/caddy-config:/config
+    depends_on: [litellm]
+    networks: [edge]
+
+  dcgm-exporter:
+    profiles: [monitoring]
+    image: ${DCGM_IMAGE:?Pin a reviewed DCGM image digest}
+    restart: unless-stopped
+    cap_add: [SYS_ADMIN]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    networks: [monitoring]
+
+  node-exporter:
+    profiles: [monitoring]
+    image: ${NODE_EXPORTER_IMAGE:?Pin a reviewed Node Exporter image digest}
+    restart: unless-stopped
+    pid: host
+    command: ["--path.rootfs=/host"]
+    volumes:
+      - /:/host:ro,rslave
+    networks: [monitoring]
+
+  prometheus:
+    profiles: [monitoring]
+    image: prom/prometheus:v3.7.0
+    restart: unless-stopped
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.path=/prometheus", "--storage.tsdb.retention.time=15d"]
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - /srv/data/prometheus:/prometheus
+    ports:
+      - "${WIREGUARD_IP:?Set the node WireGuard IP}:9090:9090"
+    networks: [inference, monitoring, edge]
+
+  grafana:
+    profiles: [monitoring]
+    image: grafana/grafana:12.2.0
+    restart: unless-stopped
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Set GRAFANA_ADMIN_PASSWORD}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - /srv/data/grafana:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+    ports:
+      - "${WIREGUARD_IP:?Set the node WireGuard IP}:3000:3000"
+    networks: [monitoring]
+
+networks:
+  edge: {}
+  model_download: {}
+  inference: { internal: true }
+  data: { internal: true }
+  monitoring: { internal: true }

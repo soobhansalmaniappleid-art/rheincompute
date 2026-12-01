@@ -1,0 +1,164 @@
+# Experimental low-traffic deployment. Build all application images elsewhere.
+name: rheincompute-small
+
+x-runtime: &runtime
+  restart: unless-stopped
+  platform: linux/amd64
+  logging:
+    driver: json-file
+    options:
+      max-size: "5m"
+      max-file: "2"
+  networks: [internal]
+
+x-application: &application
+  DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL}
+  PROVIDER_CREDENTIAL_KEY: ${PROVIDER_CREDENTIAL_KEY:?Set PROVIDER_CREDENTIAL_KEY}
+  GPU_NODE_SECRETS_DIR: /run/rheincompute/gpu-nodes
+  # Empty until set with `cloud-shell.sh set-secret`; codes stay queued meanwhile.
+  SMTP_HOST: ${SMTP_HOST:-}
+  SMTP_PORT: ${SMTP_PORT:-587}
+  SMTP_USERNAME: ${SMTP_USERNAME:-}
+  SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+  MAIL_FROM: ${MAIL_FROM:-}
+
+services:
+  postgres:
+    <<: *runtime
+    image: postgres:17.6-alpine
+    mem_limit: 96m
+    memswap_limit: 192m
+    shm_size: 32m
+    command:
+      - postgres
+      - -c
+      - shared_buffers=16MB
+      - -c
+      - max_connections=24
+      - -c
+      - work_mem=1MB
+      - -c
+      - maintenance_work_mem=16MB
+      - -c
+      - autovacuum_max_workers=1
+      - -c
+      - max_wal_size=256MB
+    environment:
+      POSTGRES_DB: rheincompute
+      POSTGRES_USER: rheincompute
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U rheincompute -d rheincompute"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  migrate:
+    <<: *runtime
+    restart: "no"
+    image: ${RC_BACKEND_IMAGE:?Set RC_BACKEND_IMAGE to a prebuilt release}
+    mem_limit: 192m
+    memswap_limit: 384m
+    command: [alembic, upgrade, head]
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  backend:
+    <<: *runtime
+    image: ${RC_BACKEND_IMAGE:?Set RC_BACKEND_IMAGE to a prebuilt release}
+    mem_limit: 160m
+    memswap_limit: 320m
+    command:
+      - uvicorn
+      - app.main:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --workers
+      - "1"
+      - --proxy-headers
+      - --forwarded-allow-ips
+      - "*"
+    environment:
+      <<: *application
+      SESSION_COOKIE_SECURE: "true"
+      MALLOC_ARENA_MAX: "2"
+      # Empty until set with `cloud-shell.sh set-secret`; card top-up stays disabled meanwhile.
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+      PUBLIC_BASE_URL: https://${PUBLIC_DOMAIN}
+      # Kleinunternehmer (§19 UStG) invoices without VAT; otherwise INVOICE_VAT_RATE applies.
+      SMALL_BUSINESS: ${SMALL_BUSINESS:-false}
+      INVOICE_VAT_RATE: ${INVOICE_VAT_RATE:-19}
+      # Shown to AI API customers as the place every request passes; change it when the server moves.
+      CONTROL_PLANE_LOCATION: ${CONTROL_PLANE_LOCATION:-Google Cloud europe-west3 (Frankfurt, Germany)}
+      CONTROL_PLANE_COUNTRY: ${CONTROL_PLANE_COUNTRY:-DE}
+    volumes:
+      - ${GPU_NODE_SECRET_HOST_DIR:?Set GPU_NODE_SECRET_HOST_DIR}:/run/rheincompute/gpu-nodes:ro
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  worker:
+    <<: *runtime
+    image: ${RC_WORKER_IMAGE:?Set RC_WORKER_IMAGE to a prebuilt release}
+    mem_limit: 160m
+    memswap_limit: 320m
+    command: [python, -m, worker.main]
+    environment:
+      <<: *application
+      MALLOC_ARENA_MAX: "2"
+      ANSIBLE_SSH_PRIVATE_KEY_FILE: /run/rheincompute/ssh/id_ed25519
+      ANSIBLE_SSH_KNOWN_HOSTS_FILE: /run/rheincompute/ssh/known_hosts
+    volumes:
+      - ${GPU_NODE_SECRET_HOST_DIR:?Set GPU_NODE_SECRET_HOST_DIR}:/run/rheincompute/gpu-nodes:ro
+      - ${SSH_KEY_HOST_PATH:?Set SSH_KEY_HOST_PATH}:/run/rheincompute/ssh/id_ed25519:ro
+      - ${KNOWN_HOSTS_HOST_PATH:?Set KNOWN_HOSTS_HOST_PATH}:/run/rheincompute/ssh/known_hosts:ro
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  frontend:
+    <<: *runtime
+    image: ${RC_FRONTEND_IMAGE:?Set RC_FRONTEND_IMAGE to a prebuilt release}
+    mem_limit: 192m
+    memswap_limit: 384m
+    environment:
+      BACKEND_INTERNAL_URL: http://backend:8000
+      NEXT_TELEMETRY_DISABLED: "1"
+      NODE_OPTIONS: --max-old-space-size=128
+    depends_on: [backend]
+
+  caddy:
+    <<: *runtime
+    image: caddy:2.10.2-alpine
+    # Observed at 46 MiB right after start with TLS; 48 MiB left no headroom.
+    mem_limit: 80m
+    memswap_limit: 160m
+    environment:
+      PUBLIC_DOMAIN: ${PUBLIC_DOMAIN:?Set PUBLIC_DOMAIN}
+      GOMEMLIMIT: 56MiB
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ../caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [frontend]
+
+networks:
+  internal:
+
+volumes:
+  postgres_data:
+  caddy_data:
+  caddy_config:

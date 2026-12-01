@@ -1,0 +1,6 @@
+---
+- name: Reload Docker management access policy
+  ansible.builtin.systemd:
+    name: rheincompute-docker-access
+    daemon_reload: true
+    state: restarted

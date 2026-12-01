@@ -1,0 +1,12 @@
+/* Monospace label style shared by kickers, eyebrows and footer notes. */
+
+.eyebrow,
+.section-kicker,
+.visual-label,
+.hero-bottom,
+.footer-micro {
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+  font-size: 11px;
+  text-transform: uppercase;
+}

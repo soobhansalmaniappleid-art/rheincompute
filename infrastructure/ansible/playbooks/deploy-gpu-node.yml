@@ -1,0 +1,11 @@
+---
+- name: Deploy a reviewed dedicated GPU stack
+  hosts: gpu_nodes
+  become: true
+  gather_facts: true
+  roles:
+    - gpu-stack
+    - vllm
+    - litellm
+    - role: monitoring
+      when: monitoring_enabled | default(false) | bool

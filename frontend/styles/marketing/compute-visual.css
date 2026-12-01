@@ -1,0 +1,180 @@
+/* Illustrative compute cube, orbits and labels in the hero. */
+
+.compute-visual {
+  position: relative;
+  height: 540px;
+  align-self: center;
+}
+
+.visual-grid {
+  position: absolute;
+  inset: 6% 2%;
+  background-image:
+    linear-gradient(#9059ff13 1px, transparent 1px), linear-gradient(90deg, #9059ff13 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(ellipse, #000 10%, transparent 72%);
+}
+
+.orbit {
+  position: absolute;
+  border: 1px dashed #8e59ee80;
+  border-radius: 50%;
+  transform: rotate(-19deg);
+}
+
+.orbit-one {
+  width: 470px;
+  height: 230px;
+  left: 18%;
+  top: 30%;
+}
+
+.orbit-two {
+  width: 560px;
+  height: 360px;
+  left: 8%;
+  top: 20%;
+  opacity: 0.5;
+}
+
+.gpu-cube {
+  position: absolute;
+  left: 38%;
+  top: 30%;
+  width: 250px;
+  height: 250px;
+  filter: drop-shadow(0 26px 35px #7140b64b);
+}
+
+.cube-front {
+  position: absolute;
+  width: 218px;
+  height: 218px;
+  left: 0;
+  top: 28px;
+  background: var(--violet);
+  border: 2px solid var(--violet-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cube-front > span {
+  position: absolute;
+  bottom: 12px;
+  right: 16px;
+  color: var(--lime);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.cube-top {
+  position: absolute;
+  left: 0;
+  top: -35px;
+  width: 218px;
+  height: 65px;
+  background: var(--violet-light);
+  transform: skewX(-45deg);
+  transform-origin: bottom left;
+}
+
+.cube-side {
+  position: absolute;
+  left: 218px;
+  top: 28px;
+  width: 62px;
+  height: 218px;
+  background: var(--violet-deep);
+  transform: skewY(-45deg);
+  transform-origin: top left;
+}
+
+.cube-icon {
+  display: grid;
+  grid-template-columns: repeat(2, 27px);
+  gap: 11px;
+  transform: rotate(-4deg);
+}
+
+.cube-icon i {
+  height: 27px;
+  background: var(--lime);
+  box-shadow: 5px 5px 0 #37116e;
+}
+
+.visual-label {
+  position: absolute;
+  color: var(--muted);
+  z-index: 2;
+}
+
+.label-top {
+  top: 8%;
+  left: 41%;
+}
+
+.label-left {
+  top: 24%;
+  left: 7%;
+}
+
+.label-right {
+  top: 20%;
+  right: 8%;
+}
+
+.label-bottom {
+  bottom: 9%;
+  left: 41%;
+}
+
+.visual-chip {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  background: #fffefaed;
+  border: 1px solid var(--line);
+  box-shadow: 7px 7px 0 #8d5df01a;
+  min-width: 160px;
+}
+
+.visual-chip strong {
+  font: 11px var(--font-mono);
+  letter-spacing: 0.1em;
+}
+
+.visual-chip small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.chip-symbol {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  background: var(--violet);
+  color: white;
+  font-size: 23px;
+}
+
+.chip-model {
+  left: 3%;
+  top: 29%;
+}
+
+.chip-api {
+  right: 0;
+  top: 27%;
+}
+
+.chip-monitor {
+  right: 3%;
+  bottom: 12%;
+}

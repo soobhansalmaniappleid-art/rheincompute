@@ -1,0 +1,6 @@
+{
+  "control_plane_url": "https://YOUR_REAL_CONTROL_PLANE_DOMAIN",
+  "token": "REPLACE_WITH_ONE_TIME_TEN_MINUTE_ENROLLMENT_TOKEN",
+  "disk_path": "/srv/data",
+  "state_directory": "/var/lib/rheincompute-agent"
+}

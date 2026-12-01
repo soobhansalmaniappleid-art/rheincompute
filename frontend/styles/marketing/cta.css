@@ -1,0 +1,15 @@
+/* Closing call-to-action section. */
+
+.cta-section {
+  text-align: center;
+}
+
+.cta-section h2 {
+  margin: 20px auto;
+}
+
+.cta-section p {
+  color: var(--muted);
+  font-size: 18px;
+  margin-bottom: 27px;
+}

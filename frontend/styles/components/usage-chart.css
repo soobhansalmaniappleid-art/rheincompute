@@ -1,0 +1,7 @@
+/* Usage chart container. */
+
+.usage-chart {
+  width: 100%;
+  height: 280px;
+  min-width: 0;
+}

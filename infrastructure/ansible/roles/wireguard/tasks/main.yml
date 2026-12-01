@@ -1,0 +1,13 @@
+---
+- name: Configure private WireGuard interface
+  ansible.builtin.copy:
+    src: "{{ wireguard_config_file }}"
+    dest: /etc/wireguard/wg0.conf
+    mode: '0600'
+  no_log: true
+  notify: Restart WireGuard
+- name: Enable WireGuard
+  ansible.builtin.systemd:
+    name: wg-quick@wg0
+    enabled: true
+    state: started

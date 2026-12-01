@@ -1,0 +1,49 @@
+/* Dark delivery-process section. */
+
+.dark-section {
+  background: var(--night);
+  color: white;
+  padding: 105px 0;
+}
+
+.dark-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15%;
+}
+
+.dark-grid h2 {
+  max-width: 620px;
+}
+
+.dark-grid .section-kicker {
+  color: var(--lime);
+}
+
+.steps {
+  border-top: 1px solid var(--night-line);
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 62px 1fr;
+  padding: 23px 0;
+  border-bottom: 1px solid var(--night-line);
+}
+
+.step > span {
+  font: 12px var(--font-mono);
+  color: var(--lime);
+}
+
+.step h3 {
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.step p {
+  color: var(--night-muted);
+  line-height: 1.5;
+  font-size: 14px;
+  margin-bottom: 0;
+}

@@ -1,0 +1,49 @@
+---
+- name: Require a reviewed NVIDIA Container Toolkit version
+  ansible.builtin.assert:
+    that:
+      - ansible_distribution == 'Ubuntu'
+      - ansible_distribution_version == '24.04'
+      - ansible_architecture == 'x86_64'
+      - nvidia_container_toolkit_version is defined
+- name: Download NVIDIA repository key
+  ansible.builtin.get_url:
+    url: https://nvidia.github.io/libnvidia-container/gpgkey
+    dest: /tmp/nvidia-container-toolkit.gpgkey
+    mode: '0644'
+- name: Convert NVIDIA repository key to apt keyring
+  ansible.builtin.command:
+    argv: [gpg, --dearmor, -o, "{{ nvidia_repo_key }}", /tmp/nvidia-container-toolkit.gpgkey]
+    creates: "{{ nvidia_repo_key }}"
+- name: Read NVIDIA production repository definition
+  ansible.builtin.uri:
+    url: https://nvidia.github.io/libnvidia-container/stable/deb/nvidia-container-toolkit.list
+    return_content: true
+  register: nvidia_repository
+- name: Configure NVIDIA production repository
+  ansible.builtin.copy:
+    dest: /etc/apt/sources.list.d/nvidia-container-toolkit.list
+    mode: '0644'
+    content: "{{ nvidia_repository.content | regex_replace('deb https://', 'deb [signed-by=' ~ nvidia_repo_key ~ '] https://') }}"
+- name: Install pinned NVIDIA Container Toolkit
+  ansible.builtin.apt:
+    name:
+      - "nvidia-container-toolkit={{ nvidia_container_toolkit_version }}"
+      - "nvidia-container-toolkit-base={{ nvidia_container_toolkit_version }}"
+      - "libnvidia-container-tools={{ nvidia_container_toolkit_version }}"
+      - "libnvidia-container1={{ nvidia_container_toolkit_version }}"
+    state: present
+    update_cache: true
+- name: Inspect existing Docker runtime configuration
+  ansible.builtin.stat:
+    path: /etc/docker/daemon.json
+  register: docker_daemon_stat
+- name: Read existing Docker runtime configuration
+  ansible.builtin.slurp:
+    src: /etc/docker/daemon.json
+  register: docker_daemon
+  when: docker_daemon_stat.stat.exists
+- name: Register NVIDIA runtime with Docker
+  ansible.builtin.command: nvidia-ctk runtime configure --runtime=docker
+  when: "'nvidia' not in ((docker_daemon.content | default('e30=') | b64decode | from_json).get('runtimes', {}))"
+  notify: Restart NVIDIA Docker runtime

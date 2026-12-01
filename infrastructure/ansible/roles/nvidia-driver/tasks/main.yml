@@ -1,0 +1,26 @@
+---
+- name: Check for NVIDIA PCI hardware
+  ansible.builtin.command:
+    argv: [lspci, -n, -d, "10de:"]
+  register: nvidia_pci
+  changed_when: false
+- name: Require detected NVIDIA hardware
+  ansible.builtin.assert:
+    that: nvidia_pci.stdout | trim | length > 0
+- name: Require a pinned driver package for an approved driver installation
+  ansible.builtin.assert:
+    that:
+      - nvidia_driver_package is defined
+      - "'=' in nvidia_driver_package"
+  when: install_nvidia_driver | default(false) | bool
+- name: Install reviewed NVIDIA driver package
+  ansible.builtin.apt:
+    name: "{{ nvidia_driver_package }}"
+    state: present
+    update_cache: true
+  register: driver_install
+  when: install_nvidia_driver | default(false) | bool
+- name: Reboot after driver installation
+  ansible.builtin.reboot:
+    reboot_timeout: 900
+  when: driver_install.changed | default(false)

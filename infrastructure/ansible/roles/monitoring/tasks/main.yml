@@ -1,0 +1,13 @@
+---
+- name: Pull reviewed monitoring images
+  ansible.builtin.command:
+    argv: [docker, compose, --env-file, .env, --profile, monitoring, pull, dcgm-exporter, node-exporter, prometheus, grafana]
+    chdir: "{{ stack_root }}"
+  register: monitoring_pull
+  changed_when: "'Downloaded' in monitoring_pull.stderr or 'Pulled' in monitoring_pull.stderr"
+- name: Deploy monitoring on the GPU node
+  ansible.builtin.command:
+    argv: [docker, compose, --env-file, .env, --profile, monitoring, up, -d, dcgm-exporter, node-exporter, prometheus, grafana]
+    chdir: "{{ stack_root }}"
+  register: monitoring_start
+  changed_when: "'Started' in monitoring_start.stderr or 'Recreated' in monitoring_start.stderr or 'Created' in monitoring_start.stderr"

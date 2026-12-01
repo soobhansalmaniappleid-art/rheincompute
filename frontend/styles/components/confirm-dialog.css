@@ -1,0 +1,47 @@
+/* Confirmation dialog and pending-action states. */
+
+.confirm-overlay {
+  position: fixed;
+  inset: 0;
+  background: #21162f80;
+  z-index: 100;
+}
+
+.confirm-dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(92vw, 520px);
+  max-height: 90vh;
+  overflow: auto;
+  padding: 28px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 20px 80px #21162f40;
+  z-index: 101;
+}
+
+.confirm-dialog h2 {
+  font-size: 24px;
+  margin-bottom: 16px;
+}
+
+.confirm-dialog p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.button:disabled,
+.action-link:disabled {
+  opacity: 0.55;
+  cursor: wait;
+  transform: none;
+}
