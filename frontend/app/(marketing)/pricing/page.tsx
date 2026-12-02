@@ -2,6 +2,8 @@ import { InfoPage } from "@/components/info-page";
 import { AiPricing } from "@/components/ai-pricing";
 import { GpuPricing } from "@/components/gpu-pricing";
 import { ServiceCatalog } from "@/components/service-catalog";
+import { StaticContact } from "@/components/static-contact";
+import { STATIC_SITE } from "@/lib/site";
 export const metadata = { title: "Pricing" };
 export default function Page() {
   return (
@@ -42,9 +44,17 @@ export default function Page() {
         ]}
         cta={["Get a tailored proposal", "Individuelles Angebot anfordern"]}
       />
-      <AiPricing />
-      <GpuPricing />
-      <ServiceCatalog />
+      {STATIC_SITE ? (
+        <div className="wrap">
+          <StaticContact subject="Preisanfrage" />
+        </div>
+      ) : (
+        <>
+          <AiPricing />
+          <GpuPricing />
+          <ServiceCatalog />
+        </>
+      )}
     </>
   );
 }

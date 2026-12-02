@@ -1,5 +1,6 @@
 import { GpuClasses } from "@/components/gpu-classes";
 import { InfoPage } from "@/components/info-page";
+import { STATIC_SITE } from "@/lib/site";
 export const metadata = { title: "GPU infrastructure" };
 export default function Page() {
   return (
@@ -60,7 +61,7 @@ export default function Page() {
           "Ein einzelner GPU-Node bietet keine Hochverfügbarkeit. Redundanz und Failover werden bei entsprechendem Service-Level separat geplant.",
         ]}
       />
-      <GpuClasses />
+      {!STATIC_SITE && <GpuClasses />}
     </>
   );
 }

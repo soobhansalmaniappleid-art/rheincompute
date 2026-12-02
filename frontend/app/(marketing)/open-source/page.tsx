@@ -16,10 +16,10 @@ const OPTIONS: [string, string, string, string, string, string][] = [
   [
     "Hosted by us",
     "Von uns betrieben",
-    "The same software on rheincompute.de, run from Frankfurt: updates, backups and monitoring included. Prepaid, billed by usage.",
-    "Dieselbe Software auf rheincompute.de, betrieben aus Frankfurt: Updates, Backups und Überwachung inklusive. Prepaid, nach Nutzung abgerechnet.",
-    "Usage-based",
-    "Nach Nutzung",
+    "We run the same software for you in Frankfurt: updates, backups and monitoring included, billed by usage.",
+    "Wir betreiben dieselbe Software für Sie in Frankfurt: Updates, Backups und Überwachung inklusive, nach Nutzung abgerechnet.",
+    "On request",
+    "Auf Anfrage",
   ],
   [
     "Setup on your server",

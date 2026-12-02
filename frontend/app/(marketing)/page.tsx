@@ -5,6 +5,7 @@ import { ComputeIllustration } from "@/components/compute-illustration";
 import { HowItWorks } from "@/components/marketing/how-it-works";
 import { ProductDemo } from "@/components/marketing/product-demo";
 import { useLanguage, t } from "@/lib/i18n";
+import { STATIC_SITE } from "@/lib/site";
 
 export default function Home() {
   const { language } = useLanguage();
@@ -61,8 +62,12 @@ export default function Home() {
             <p className="hero-description">
               {t(
                 language,
-                "One OpenAI-compatible API with a project per client: own keys, budget, monthly usage report and a data-processing overview you can hand over. Run from Frankfurt; dedicated GPUs when a client needs them.",
-                "Eine OpenAI-kompatible API mit einem Projekt pro Kunde: eigene Schlüssel, Budget, monatlicher Nutzungsbericht und eine Übersicht zur Datenverarbeitung zum Weitergeben. Betrieben aus Frankfurt; dedizierte GPUs, wenn ein Kunde sie braucht.",
+                STATIC_SITE
+                  ? "An open-source platform: one OpenAI-compatible API with a project per client, own keys, budget, monthly usage report and a data-processing overview you can hand over. We set it up on your server or run it for you."
+                  : "One OpenAI-compatible API with a project per client: own keys, budget, monthly usage report and a data-processing overview you can hand over. Run from Frankfurt; dedicated GPUs when a client needs them.",
+                STATIC_SITE
+                  ? "Eine Open-Source-Plattform: eine OpenAI-kompatible API mit einem Projekt pro Kunde, eigenen Schlüsseln, Budget, monatlichem Nutzungsbericht und einer Übersicht zur Datenverarbeitung zum Weitergeben. Wir richten sie auf Ihrem Server ein oder betreiben sie für Sie."
+                  : "Eine OpenAI-kompatible API mit einem Projekt pro Kunde: eigene Schlüssel, Budget, monatlicher Nutzungsbericht und eine Übersicht zur Datenverarbeitung zum Weitergeben. Betrieben aus Frankfurt; dedizierte GPUs, wenn ein Kunde sie braucht.",
               )}
             </p>
             <div className="hero-buttons">
@@ -84,7 +89,9 @@ export default function Home() {
               </span>
               <span>
                 <b>03</b>
-                {t(language, "Server in Frankfurt", "Server in Frankfurt")}
+                {STATIC_SITE
+                  ? t(language, "Open source (AGPL)", "Open Source (AGPL)")
+                  : t(language, "Server in Frankfurt", "Server in Frankfurt")}
               </span>
             </div>
           </div>

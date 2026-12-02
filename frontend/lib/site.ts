@@ -5,3 +5,6 @@
  */
 export const SOURCE_URL: string | null = "https://github.com/soobhansalmaniappleid-art/rheincompute";
 export const SPONSOR_URL: string | null = null;
+/** Built as a static showcase (no backend): portal links, live prices and the form are replaced. */
+export const STATIC_SITE = process.env.NEXT_PUBLIC_STATIC_SITE === "1";
+export const CONTACT_EMAIL = "rheincompute@gmail.com";

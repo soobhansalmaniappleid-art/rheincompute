@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useLanguage, t } from "@/lib/i18n";
+import { STATIC_SITE } from "@/lib/site";
 
 export function SiteHeader() {
   const { language, setLanguage } = useLanguage();
@@ -21,8 +22,12 @@ export function SiteHeader() {
         <span className="announcement-tag">EU</span>{" "}
         {t(
           language,
-          "New: one AI API with a project per client, run from Frankfurt",
-          "Neu: Eine KI-API mit einem Projekt pro Kunde, betrieben aus Frankfurt",
+          STATIC_SITE
+            ? "Open source: an AI platform for agencies, with a project per client"
+            : "New: one AI API with a project per client, run from Frankfurt",
+          STATIC_SITE
+            ? "Open Source: Eine KI-Plattform für Agenturen, mit einem Projekt pro Kunde"
+            : "Neu: Eine KI-API mit einem Projekt pro Kunde, betrieben aus Frankfurt",
         )}{" "}
         <span aria-hidden>↗</span>
       </div>
@@ -48,9 +53,11 @@ export function SiteHeader() {
           >
             {language.toUpperCase()} <span>⌄</span>
           </button>
-          <Link className="text-link" href="/login">
-            {t(language, "Sign in", "Anmelden")}
-          </Link>
+          {!STATIC_SITE && (
+            <Link className="text-link" href="/login">
+              {t(language, "Sign in", "Anmelden")}
+            </Link>
+          )}
           <Link className="button button-primary header-cta" href="/request-quote">
             {t(language, "Get infrastructure", "Anfrage starten")} <span>↗</span>
           </Link>

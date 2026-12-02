@@ -1,6 +1,8 @@
 "use client";
 
 import { QuoteForm } from "@/components/quote-form";
+import { StaticContact } from "@/components/static-contact";
+import { STATIC_SITE } from "@/lib/site";
 import { useLanguage, t } from "@/lib/i18n";
 
 export default function Page() {
@@ -16,7 +18,7 @@ export default function Page() {
           "Beschreiben Sie Ihre Anwendung und Anforderungen. Wir prüfen jede Anfrage, bevor wir GPU-Kapazität und Services anbieten.",
         )}
       </p>
-      <QuoteForm />
+      {STATIC_SITE ? <StaticContact /> : <QuoteForm />}
     </div>
   );
 }

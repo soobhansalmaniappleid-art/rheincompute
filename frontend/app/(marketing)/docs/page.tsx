@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useLanguage, t } from "@/lib/i18n";
+import { SOURCE_URL, STATIC_SITE } from "@/lib/site";
 
 export default function Page() {
   const { language } = useLanguage();
@@ -30,12 +31,22 @@ curl --fail-with-body "$RHEIN_API_BASE_URL/chat/completions" \\
           "401: Schlüssel prüfen. 429: Anfrage-/Tokenlimits und Budget prüfen. Dienst nicht verfügbar: Bereitstellungsstatus prüfen und Support kontaktieren. Das Portal simuliert keine Modellantwort.",
         )}
       </p>
-      <Link className="button button-primary" href="/dashboard/playground">
-        {t(language, "Open model playground", "Modell im Portal testen")} ↗
-      </Link>
-      <Link className="button button-outline" href="/dashboard/support">
-        {t(language, "Get support", "Support anfragen")}
-      </Link>
+      {STATIC_SITE ? (
+        SOURCE_URL && (
+          <a className="button button-primary" href={SOURCE_URL} rel="noreferrer" target="_blank">
+            {t(language, "Source code and docs on GitHub", "Quellcode und Doku auf GitHub")} ↗
+          </a>
+        )
+      ) : (
+        <>
+          <Link className="button button-primary" href="/dashboard/playground">
+            {t(language, "Open model playground", "Modell im Portal testen")} ↗
+          </Link>
+          <Link className="button button-outline" href="/dashboard/support">
+            {t(language, "Get support", "Support anfragen")}
+          </Link>
+        </>
+      )}
     </section>
   );
 }

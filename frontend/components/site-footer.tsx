@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useLanguage, t } from "@/lib/i18n";
 import { legalConfigured } from "@/lib/legal";
-import { SOURCE_URL } from "@/lib/site";
+import { SOURCE_URL, STATIC_SITE } from "@/lib/site";
 
 export function SiteFooter() {
   const { language } = useLanguage();
@@ -39,12 +39,14 @@ export function SiteFooter() {
           <Link href="/contact">Contact</Link>
           <Link href="/request-quote">Request a quote</Link>
         </div>
-        <div>
-          <h4>{t(language, "Account", "Konto")}</h4>
-          <Link href="/login">Sign in</Link>
-          <Link href="/register">Create account</Link>
-          <Link href="/dashboard">Customer portal</Link>
-        </div>
+        {!STATIC_SITE && (
+          <div>
+            <h4>{t(language, "Account", "Konto")}</h4>
+            <Link href="/login">Sign in</Link>
+            <Link href="/register">Create account</Link>
+            <Link href="/dashboard">Customer portal</Link>
+          </div>
+        )}
       </div>
       <div className="wrap footer-bottom">
         <span>© {new Date().getFullYear()} RheinCompute</span>
